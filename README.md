@@ -126,7 +126,5 @@ kr3-responsive-shop/
 
 https://itea-programmer.github.io/kr3-responsive-shop/
 
-## Автор
-
 ФИО: Хазова Мария Дмитриевна
 Группа: ЭФБО-02-25
