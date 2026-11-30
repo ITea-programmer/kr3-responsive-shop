@@ -139,9 +139,7 @@ kr1-html-css-shop/
 - `site-footer` — подвал сайта.
 
 ## Ссылка на опубликованный проект
-
-GitHub Pages: https://itea-programmer.github.io/kr1-html-css-shop/
-
+https://itea-programmer.github.io/kr3-responsive-shop/#
 ## Автор
 
 ФИО: Хазова Мария Дмитриевна
