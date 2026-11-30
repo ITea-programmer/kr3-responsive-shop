@@ -1,0 +1,245 @@
+/*
+  Адаптивные стили для КР №3.
+  Подход: Mobile First.
+  Базовые стили — для мобильного экрана,
+  расширения — через min-width медиазапросы.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* =========================================
+   1. Контейнеры и секции (исправляем отступы)
+   ========================================= */
+.hero,
+.section,
+.site-header__inner,
+.catalog-layout,
+.product-detail,
+.aside-info,
+.breadcrumbs,
+.site-footer__text {
+  /* Делаем ширину резиновой: 100% минус отступы, но не больше 1100px */
+  width: min(100% - 32px, var(--container-width, 1100px));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(24px, 5vw, 64px);
+}
+
+
+/* =========================================
+   2. Навигация (Шапка) - МОБИЛЬНАЯ ВЕРСИЯ
+   ========================================= */
+
+/* Сама шапка на мобильном */
+.site-header__inner {
+  padding: var(--space-md) var(--space-sm);
+}
+
+/* Список ссылок делаем прокручиваемым вбок */
+.site-nav__list {
+  display: flex;
+  flex-direction: row;     /* Ставим в строку */
+  flex-wrap: nowrap;       /* Запрещаем перенос на новую строку */
+  overflow-x: auto;        /* Разрешаем горизонтальный скролл */
+  justify-content: flex-start;
+  padding-bottom: var(--space-xs); /* Место для скроллбара */
+  margin-top: var(--space-sm);
+  
+  /* Прячем сам скроллбар (он некрасивый) */
+  scrollbar-width: none; /* Для Firefox */
+}
+.site-nav__list::-webkit-scrollbar {
+  display: none; /* Для Chrome/Safari */
+}
+
+.site-nav__link {
+  white-space: nowrap;     /* Запрещаем тексту переноситься на новую строку */
+  flex-shrink: 0;          /* Запрещаем ссылкам сжиматься */
+  font-size: 14px;         /* Чуть уменьшим шрифт для мобилки */
+}
+
+/* Возвращаем нормальное поведение для планшетов и ПК */
+@media (min-width: 768px) {
+  .site-nav__list {
+    flex-wrap: wrap;       /* Разрешаем перенос */
+    overflow-x: visible;   /* Убираем скролл */
+    justify-content: center;
+    gap: var(--space-md);
+  }
+  .site-nav__link {
+    font-size: inherit;    /* Возвращаем обычный шрифт */
+  }
+}
+
+/* =========================================
+   3. Сетка карточек товаров
+   ========================================= */
+/* На мобильном 1 колонка */
+.products-grid {
+  grid-template-columns: 1fr;
+}
+
+/* С планшета 2 колонки */
+@media (min-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* На больших экранах 3 колонки (как было в style.css) */
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================
+   4. Каталог и боковой фильтр
+   ========================================= */
+/* На мобильном фильтр сверху, товары снизу */
+.catalog-layout {
+  grid-template-columns: 1fr;
+  grid-template-areas: 
+    "filters" 
+    "products";
+}
+
+/* С планшета фильтр слева (260px), товары справа */
+@media (min-width: 768px) {
+  .catalog-layout {
+    grid-template-columns: 260px 1fr;
+    grid-template-areas: "filters products";
+  }
+}
+
+
+/* =========================================
+   5. Детальная страница товара (product.html)
+   ========================================= */
+/* На мобильном текст над картинкой */
+.product-detail {
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+/* С планшета картинка справа */
+@media (min-width: 768px) {
+  .product-detail {
+    grid-template-columns: 1fr 320px;
+    gap: var(--space-xl);
+  }
+}
+
+
+/* =========================================
+   6. Таблица характеристик
+   ========================================= */
+/* Нам нужно обернуть таблицу в HTML, но пока сделаем ее скроллируемой */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: var(--space-lg);
+}
+
+.product-table {
+  min-width: 600px; /* Чтобы таблица не сжималась слишком сильно */
+}
+/* =========================================
+   7. ФИКС ПЕРЕПОЛНЕНИЯ ЭКРАНА (Горизонтальный скролл)
+   ========================================= */
+
+/* Убеждаемся, что ничего не вылезает за края */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Центрируем шапку и делаем её внутренние отступы меньше на телефоне */
+.site-header__inner {
+  padding: var(--space-md) var(--space-sm);
+}
+
+/* Чтобы фильтры и карточки не были шире экрана */
+.catalog-layout, 
+.catalog-filters, 
+.catalog-products {
+  min-width: 0; /* Это магическое свойство позволяет Grid-элементам сжиматься */
+}
+
+/* Карточка товара не должна вылезать */
+.product-card {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Картинка внутри карточки */
+.product-card__image {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* =========================================
+   8. КРАСИВАЯ ШАПКА НА ТЕЛЕФОНЕ
+   ========================================= */
+
+/* Сбрасываем жесткую высоту шапки, чтобы она не перекрывала контент */
+body {
+  padding-top: 130px; /* Чуть больше отступ, так как меню теперь в 2-3 строки */
+}
+
+/* Убираем фиксированное позиционирование на мобильных, 
+   чтобы оно не перекрывало фильтры и не ломало прокрутку */
+@media (max-width: 767px) {
+  .site-header {
+    position: static; /* Шапка будет скроллиться вместе с сайтом */
+  }
+  body {
+    padding-top: 0;
+  }
+  
+  /* Прячем лишние ссылки в меню, оставляем только главные, если нужно */
+  .site-nav__list {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+/* Возвращаем фиксацию шапки для планшетов и ПК */
+@media (min-width: 768px) {
+  .site-header {
+    position: fixed;
+  }
+  body {
+    padding-top: 100px;
+  }
+}
+/* Кнопка Наверх на мобильном */
+@media (max-width: 767px) {
+  .scroll-top {
+    bottom: var(--space-md);
+    right: var(--space-md);
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}
