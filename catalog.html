@@ -11,6 +11,8 @@
   <title>Каталог — ВышRead</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/books.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -154,12 +156,31 @@
           </article>
 
           <article class="product-card product-card--featured">
-            <h3 class="product-card__title">Теория вероятностей</h3>
-            <p class="product-card__description">Б. В. Гнеденко</p>
-            <p class="product-card__price">Цена: 1450 руб.</p>
-            <a class="button product-card__button" href="product.html?id=gnedenko">Подробнее</a>
-          </article>
-
+          <!-- АДАПТИВНОЕ ИЗОБРАЖЕНИЕ -->
+          <img 
+            class="product-card__image"
+            src="images/books/gnedenko-640.png"
+            srcset="
+              images/books/gnedenko-480.png 480w,
+              images/books/gnedenko-640.png 640w,
+              images/books/gnedenko.png     1200w
+            "
+            sizes="
+              (max-width: 767px) 100vw,
+              (max-width: 1023px) 50vw,
+              33vw
+            "
+            alt="Обложка: Теория вероятностей, Б. В. Гнеденко"
+            width="640"
+            height="997"
+            loading="lazy"
+          >
+          
+          <h3 class="product-card__title">Теория вероятностей</h3>
+          <p class="product-card__description">Б. В. Гнеденко</p>
+          <p class="product-card__price">Цена: 1450 руб.</p>
+          <a class="button product-card__button" href="product.html?id=gnedenko">Подробнее</a>
+        </article>
           <article class="product-card product-card--featured">
             <h3 class="product-card__title">Дискретная математика для программистов</h3>
             <p class="product-card__description">Ф. А. Новиков</p>
