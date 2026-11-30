@@ -17,7 +17,7 @@
 <body>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">
+      <a class="site-header__logo" href="index.html" aria-label="На главную страницу ВышRead">
         Выш<span class="site-header__logo-accent">Read</span>
       </a>
 
@@ -30,7 +30,7 @@
             <a class="site-nav__link" href="catalog.html">Каталог</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="reviews.html">Отзывы</a>
+            <a class="site-nav__link site-nav__link--active" href="reviews.html" aria-current="page">Отзывы</a>
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="contacts.html">Контакты</a>
@@ -49,7 +49,7 @@
   <main>
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Отзывы</span>
+      <span class="breadcrumbs__current" aria-current="page">Отзывы</span>
     </nav>
 
     <section class="section">
@@ -63,37 +63,37 @@
       <div class="products-grid">
         <!-- Отзыв 1 -->
         <article class="product-card">
-          <p class="product-card__description" style="font-style: italic; margin-bottom: 15px;">
+          <blockquote class="product-card__description" style="font-style: italic; margin-bottom: 15px;">
             «Сборник Демидовича спас меня на сессии! Очень подробные решения. Спасибо магазину за быструю доставку.»
-          </p>
-          <p class="product-card__title" style="font-size: 16px;">Анна К.</p>
+          </blockquote>
+          <p class="product-card__title" style="font-size: 16px;"><cite>Анна К.</cite></p>
           <p class="product-card__price" style="font-size: 13px; font-weight: normal; margin-top: 5px; color: #a0a0a0;">Студентка МФТИ</p>
         </article>
 
         <!-- Отзыв 2 -->
         <article class="product-card">
-          <p class="product-card__description" style="font-style: italic; margin-bottom: 15px;">
+          <blockquote class="product-card__description" style="font-style: italic; margin-bottom: 15px;">
             «Заказывал Фихтенгольца. Качество печати отличное, обложка твёрдая. Идеально для подготовки к экзаменам.»
-          </p>
-          <p class="product-card__title" style="font-size: 16px;">Игорь С.</p>
+          </blockquote>
+          <p class="product-card__title" style="font-size: 16px;"><cite>Игорь С.</cite></p>
           <p class="product-card__price" style="font-size: 13px; font-weight: normal; margin-top: 5px; color: #a0a0a0;">Студент ВШЭ</p>
         </article>
 
         <!-- Отзыв 3 -->
         <article class="product-card">
-          <p class="product-card__description" style="font-style: italic; margin-bottom: 15px;">
+          <blockquote class="product-card__description" style="font-style: italic; margin-bottom: 15px;">
             «Удобный сайт, легко найти нужный раздел математики. Заказал сразу три книги, привезли на следующий день.»
-          </p>
-          <p class="product-card__title" style="font-size: 16px;">Мария Л.</p>
+          </blockquote>
+          <p class="product-card__title" style="font-size: 16px;"><cite>Мария Л.</cite></p>
           <p class="product-card__price" style="font-size: 13px; font-weight: normal; margin-top: 5px; color: #a0a0a0;">Студентка МГУ</p>
         </article>
         
         <!-- Отзыв 4 -->
         <article class="product-card">
-          <p class="product-card__description" style="font-style: italic; margin-bottom: 15px;">
+          <blockquote class="product-card__description" style="font-style: italic; margin-bottom: 15px;">
             «Очень удобно, что есть фильтры по разделам математики. Нашёл нужный учебник по дискретке за минуту.»
-          </p>
-          <p class="product-card__title" style="font-size: 16px;">Дмитрий В.</p>
+          </blockquote>
+          <p class="product-card__title" style="font-size: 16px;"><cite>Дмитрий В.</cite></p>
           <p class="product-card__price" style="font-size: 13px; font-weight: normal; margin-top: 5px; color: #a0a0a0;">Студент ИТМО</p>
         </article>
       </div>
@@ -106,7 +106,7 @@
   </footer>
 
 <a href="#" class="scroll-top" aria-label="Наверх">
-  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path 
       d="M15 3C13 3 12 4 12 6V18C12 20 11 21 9 21" 
       stroke="currentColor" 

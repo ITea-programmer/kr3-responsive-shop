@@ -17,7 +17,7 @@
 <body>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">
+      <a class="site-header__logo" href="index.html" aria-label="На главную страницу ВышRead">
         Выш<span class="site-header__logo-accent">Read</span>
       </a>
 
@@ -27,7 +27,7 @@
             <a class="site-nav__link" href="index.html">Главная</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a>
+            <a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a>
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="contacts.html">Контакты</a>
@@ -41,7 +41,7 @@
           <li class="site-nav__item">
             <a class="site-nav__link" href="reviews.html">Отзывы</a>
           </li>
-                <li class="site-nav__item">
+          <li class="site-nav__item">
             <a class="site-nav__link" href="order.html">Оформить заказ</a>
           </li>
         </ul>
@@ -52,7 +52,7 @@
   <main>
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Каталог</span>
+      <span class="breadcrumbs__current" aria-current="page">Каталог</span>
     </nav>
 
     <section class="section">
@@ -67,7 +67,7 @@
       <aside class="catalog-filters">
         <h2 class="catalog-filters__title">Фильтры</h2>
 
-        <form class="filters-form" action="#" method="get">
+        <form class="filters-form" action="#" method="get" role="search" aria-label="Фильтрация учебников">
           <fieldset class="filters-form__group">
             <legend class="filters-form__legend">Раздел математики</legend>
 
@@ -124,89 +124,90 @@
             <h3 class="product-card__title">Сборник задач по математическому анализу</h3>
             <p class="product-card__description">Б. П. Демидович</p>
             <p class="product-card__price">Цена: 1890 руб.</p>
-            <a class="button product-card__button" href="product.html?id=demidovich">Подробнее</a>
+            <a class="button product-card__button" href="product.html?id=demidovich" aria-label="Подробнее о книге Сборник задач по математическому анализу">Подробнее</a>
           </article>
 
           <article class="product-card product-card--featured">
             <h3 class="product-card__title">Курс дифференциального и интегрального исчисления</h3>
             <p class="product-card__description">Г. М. Фихтенгольц</p>
             <p class="product-card__price">Цена: 2490 руб.</p>
-            <a class="button product-card__button" href="product.html?id=fihtengolts">Подробнее</a>
+            <a class="button product-card__button" href="product.html?id=fihtengolts" aria-label="Подробнее о книге Курс дифференциального и интегрального исчисления">Подробнее</a>
           </article>
 
           <article class="product-card product-card--featured">
             <h3 class="product-card__title">Курс высшей математики</h3>
             <p class="product-card__description">В. И. Смирнов</p>
             <p class="product-card__price">Цена: 1650 руб.</p>
-            <a class="button product-card__button" href="product.html?id=smirnov">Подробнее</a>
+            <a class="button product-card__button" href="product.html?id=smirnov" aria-label="Подробнее о книге Курс высшей математики">Подробнее</a>
           </article>
 
           <article class="product-card product-card--featured">
             <h3 class="product-card__title">Лекции по линейной алгебре</h3>
             <p class="product-card__description">И. М. Гельфанд</p>
             <p class="product-card__price">Цена: 990 руб.</p>
-            <a class="button product-card__button" href="product.html?id=gelfand">Подробнее</a>
+            <a class="button product-card__button" href="product.html?id=gelfand" aria-label="Подробнее о книге Лекции по линейной алгебре">Подробнее</a>
           </article>
 
           <article class="product-card product-card--featured">
             <h3 class="product-card__title">Курс линейной алгебры и аналитической геометрии</h3>
             <p class="product-card__description">В. А. Ильин, Э. Г. Позняк</p>
             <p class="product-card__price">Цена: 1250 руб.</p>
-            <a class="button product-card__button" href="product.html?id=ilin">Подробнее</a>
+            <a class="button product-card__button" href="product.html?id=ilin" aria-label="Подробнее о книге Курс линейной алгебры и аналитической геометрии">Подробнее</a>
           </article>
 
           <article class="product-card product-card--featured">
-          <!-- АДАПТИВНОЕ ИЗОБРАЖЕНИЕ -->
-          <img 
-            class="product-card__image"
-            src="images/books/gnedenko-640.png"
-            srcset="
-              images/books/gnedenko-480.png 480w,
-              images/books/gnedenko-640.png 640w,
-              images/books/gnedenko.png     1200w
-            "
-            sizes="
-              (max-width: 767px) 100vw,
-              (max-width: 1023px) 50vw,
-              33vw
-            "
-            alt="Обложка: Теория вероятностей, Б. В. Гнеденко"
-            width="640"
-            height="997"
-            loading="lazy"
-          >
-          
-          <h3 class="product-card__title">Теория вероятностей</h3>
-          <p class="product-card__description">Б. В. Гнеденко</p>
-          <p class="product-card__price">Цена: 1450 руб.</p>
-          <a class="button product-card__button" href="product.html?id=gnedenko">Подробнее</a>
-        </article>
+            <!-- АДАПТИВНОЕ ИЗОБРАЖЕНИЕ -->
+            <img 
+              class="product-card__image"
+              src="images/books/gnedenko-640.png"
+              srcset="
+                images/books/gnedenko-480.png 480w,
+                images/books/gnedenko-640.png 640w,
+                images/books/gnedenko.png     1200w
+              "
+              sizes="
+                (max-width: 767px) 100vw,
+                (max-width: 1023px) 50vw,
+                33vw
+              "
+              alt="Обложка: Теория вероятностей, Б. В. Гнеденко"
+              width="640"
+              height="997"
+              loading="lazy"
+            >
+            
+            <h3 class="product-card__title">Теория вероятностей</h3>
+            <p class="product-card__description">Б. В. Гнеденко</p>
+            <p class="product-card__price">Цена: 1450 руб.</p>
+            <a class="button product-card__button" href="product.html?id=gnedenko" aria-label="Подробнее о книге Теория вероятностей">Подробнее</a>
+          </article>
+
           <article class="product-card product-card--featured">
             <h3 class="product-card__title">Дискретная математика для программистов</h3>
             <p class="product-card__description">Ф. А. Новиков</p>
             <p class="product-card__price">Цена: 1180 руб.</p>
-            <a class="button product-card__button" href="product.html?id=novikov">Подробнее</a>
+            <a class="button product-card__button" href="product.html?id=novikov" aria-label="Подробнее о книге Дискретная математика для программистов">Подробнее</a>
           </article>
 
           <article class="product-card product-card--featured">
             <h3 class="product-card__title">Введение в численные методы</h3>
             <p class="product-card__description">А. А. Самарский</p>
             <p class="product-card__price">Цена: 890 руб.</p>
-            <a class="button product-card__button" href="product.html?id=samarsky">Подробнее</a>
+            <a class="button product-card__button" href="product.html?id=samarsky" aria-label="Подробнее о книге Введение в численные методы">Подробнее</a>
           </article>
 
           <article class="product-card product-card--featured">
             <h3 class="product-card__title">Обыкновенные дифференциальные уравнения</h3>
             <p class="product-card__description">В. И. Арнольд</p>
             <p class="product-card__price">Цена: 1320 руб.</p>
-            <a class="button product-card__button" href="product.html?id=arnold">Подробнее</a>
+            <a class="button product-card__button" href="product.html?id=arnold" aria-label="Подробнее о книге Обыкновенные дифференциальные уравнения">Подробнее</a>
           </article>
 
           <article class="product-card product-card--featured">
             <h3 class="product-card__title">Функциональный анализ</h3>
             <p class="product-card__description">А. Н. Колмогоров, С. В. Фомин</p>
             <p class="product-card__price">Цена: 1590 руб.</p>
-            <a class="button product-card__button" href="product.html?id=kolmogorov">Подробнее</a>
+            <a class="button product-card__button" href="product.html?id=kolmogorov" aria-label="Подробнее о книге Функциональный анализ">Подробнее</a>
           </article>
         </div>
       </section>
@@ -219,7 +220,7 @@
   </footer>
 
 <a href="#" class="scroll-top" aria-label="Наверх">
-  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path 
       d="M15 3C13 3 12 4 12 6V18C12 20 11 21 9 21" 
       stroke="currentColor" 

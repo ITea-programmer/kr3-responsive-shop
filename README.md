@@ -122,6 +122,10 @@ kr3-responsive-shop/
 - `success-message` — сообщение об успешной отправке;
 - `site-footer` — подвал сайта.
 
+
+##Ход работы:
+Аудит доступности (Практика 13): Проведен аудит Lighthouse. Исходная оценка 95. Исправлен контраст кнопок, добавлены aria-label для ссылок, настроена семантика (blockquote, cite) и добавлены aria-current. Итоговая оценка — 100/100.
+
 ## Ссылка на опубликованный проект
 
 https://itea-programmer.github.io/kr3-responsive-shop/

@@ -17,7 +17,7 @@
 <body>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">
+      <a class="site-header__logo" href="index.html" aria-label="На главную страницу ВышRead">
         Выш<span class="site-header__logo-accent">Read</span>
       </a>
 
@@ -30,7 +30,7 @@
             <a class="site-nav__link" href="catalog.html">Каталог</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="contacts.html">Контакты</a>
+            <a class="site-nav__link site-nav__link--active" href="contacts.html" aria-current="page">Контакты</a>
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
@@ -38,10 +38,10 @@
           <li class="site-nav__item">
             <a class="site-nav__link" href="product.html">Карточка книги</a>
           </li>
-            <li class="site-nav__item">
+          <li class="site-nav__item">
             <a class="site-nav__link" href="reviews.html">Отзывы</a>
           </li>
-            <li class="site-nav__item">
+          <li class="site-nav__item">
             <a class="site-nav__link" href="order.html">Оформить заказ</a>
           </li>
         </ul>
@@ -52,7 +52,7 @@
   <main>
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Контакты</span>
+      <span class="breadcrumbs__current" aria-current="page">Контакты</span>
     </nav>
 
     <section class="section">
@@ -77,7 +77,8 @@
         воспользуйтесь формой заявки в модальном окне на главной странице.
       </p>
       <a class="button button--primary" href="order.html">Оформить заказ</a>
-      <a class="button button--secondary" href="index.html#contacts">Перейти к форме</a>
+      <!-- Исправлена ссылка на модальное окно (чтобы не скроллило в подвал) -->
+      <a class="button button--secondary" href="index.html#order-dialog">Перейти к форме</a>
     </section>
   </main>
 
@@ -87,7 +88,7 @@
   </footer>
 
 <a href="#" class="scroll-top" aria-label="Наверх">
-  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path 
       d="M15 3C13 3 12 4 12 6V18C12 20 11 21 9 21" 
       stroke="currentColor" 

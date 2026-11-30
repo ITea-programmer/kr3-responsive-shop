@@ -280,22 +280,23 @@ a:focus-visible {
   text-decoration: none;
   cursor: pointer;
   
-  /* Твои правила */
   background-color: var(--color-button);
-  color: var(--color-white);
+  /* ИСПРАВЛЕНИЕ: Делаем текст темным для контраста с фиолетовым фоном */
+  color: #222222; 
+  
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .button:hover {
   background-color: var(--color-button-hover);
-  color: var(--color-muted);
+  /* При наведении фон темнеет, поэтому белый текст будет читаться отлично */
+  color: var(--color-white); 
 }
 
 .button:focus-visible {
   outline: 2px solid var(--color-white);
   outline-offset: 3px;
 }
-
 .button:disabled,
 .button--disabled {
   opacity: 0.6;

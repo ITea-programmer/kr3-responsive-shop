@@ -17,7 +17,7 @@
 <body>
   <header class="site-header">
     <div class="site-header__inner">
-        <a class="site-header__logo" href="index.html">
+        <a class="site-header__logo" href="index.html" aria-label="На главную страницу ВышRead">
         Выш<span class="site-header__logo-accent">Read</span>
         </a>
       <nav class="site-nav" aria-label="Основная навигация">
@@ -37,11 +37,11 @@
           <li class="site-nav__item">
             <a class="site-nav__link" href="product.html">Карточка книги</a>
           </li>
-            <li class="site-nav__item">
+          <li class="site-nav__item">
             <a class="site-nav__link" href="reviews.html">Отзывы</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="order.html">Оформить заказ</a>
+            <a class="site-nav__link site-nav__link--active" href="order.html" aria-current="page">Оформить заказ</a>
           </li>
         </ul>
       </nav>
@@ -51,7 +51,7 @@
   <main>
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Оформление заказа</span>
+      <span class="breadcrumbs__current" aria-current="page">Оформление заказа</span>
     </nav>
 
     <section class="section">
@@ -177,8 +177,8 @@
           ></textarea>
         </div>
 
-        <div class="order-form__field order-form__field--checkbox">
-          <label class="order-form__label order-form__label--checkbox">
+        <div class="order-form__field order-form__field--checkbox" role="group" aria-labelledby="agreement-label">
+          <label class="order-form__label order-form__label--checkbox" id="agreement-label">
             <input
               class="order-form__checkbox"
               id="order-page-agreement"
@@ -202,8 +202,9 @@
     <p class="site-footer__text">&copy; 2026 ВышRead. Все права защищены.</p>
     <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
   </footer>
+  
 <a href="#" class="scroll-top" aria-label="Наверх">
-  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path 
       d="M15 3C13 3 12 4 12 6V18C12 20 11 21 9 21" 
       stroke="currentColor" 
