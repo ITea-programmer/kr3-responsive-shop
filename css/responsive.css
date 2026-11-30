@@ -1,28 +1,32 @@
 /*
   Адаптивные стили для КР №3.
   Подход: Mobile First.
-  Базовые стили — для мобильного экрана,
-  расширения — через min-width медиазапросы.
+  Базовые стили — для мобильного экрана (без медиазапросов).
+  Расширения — через min-width.
 */
 
+/* =========================================
+   0. Базовый сброс и защита от скролла
+   ========================================= */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-img,
-video {
-  max-width: 100%;
-  height: auto;
-}
-
-body {
+html, body {
+  max-width: 100vw;
   overflow-x: hidden;
 }
 
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* =========================================
-   1. Контейнеры и секции (исправляем отступы)
+   1. Контейнеры и секции
    ========================================= */
 .hero,
 .section,
@@ -32,7 +36,6 @@ body {
 .aside-info,
 .breadcrumbs,
 .site-footer__text {
-  /* Делаем ширину резиновой: 100% минус отступы, но не больше 1100px */
   width: min(100% - 32px, var(--container-width, 1100px));
   margin-inline: auto;
 }
@@ -41,105 +44,141 @@ body {
   padding-block: clamp(24px, 5vw, 64px);
 }
 
-
 /* =========================================
-   2. Навигация (Шапка) - МОБИЛЬНАЯ ВЕРСИЯ
+   2. Навигация (Mobile First)
    ========================================= */
+/* БАЗОВЫЕ СТИЛИ ДЛЯ МОБИЛЬНЫХ (без @media) */
+.site-header {
+  position: static; /* На мобильных шапка НЕ фиксирована */
+}
 
-/* Сама шапка на мобильном */
+body {
+  padding-top: 0; /* Убираем отступ под фиксированную шапку */
+}
+
 .site-header__inner {
   padding: var(--space-md) var(--space-sm);
 }
 
-/* Список ссылок делаем прокручиваемым вбок */
 .site-nav__list {
   display: flex;
-  flex-direction: row;     /* Ставим в строку */
-  flex-wrap: nowrap;       /* Запрещаем перенос на новую строку */
-  overflow-x: auto;        /* Разрешаем горизонтальный скролл */
+  flex-direction: row;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   justify-content: flex-start;
-  padding-bottom: var(--space-xs); /* Место для скроллбара */
+  padding-bottom: var(--space-xs);
   margin-top: var(--space-sm);
-  
-  /* Прячем сам скроллбар (он некрасивый) */
-  scrollbar-width: none; /* Для Firefox */
+  scrollbar-width: none;
+  gap: var(--space-sm);
 }
+
 .site-nav__list::-webkit-scrollbar {
-  display: none; /* Для Chrome/Safari */
+  display: none;
 }
 
 .site-nav__link {
-  white-space: nowrap;     /* Запрещаем тексту переноситься на новую строку */
-  flex-shrink: 0;          /* Запрещаем ссылкам сжиматься */
-  font-size: 14px;         /* Чуть уменьшим шрифт для мобилки */
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 14px;
+  padding: 8px 12px;
 }
 
-/* Возвращаем нормальное поведение для планшетов и ПК */
+/* ПЛАНШЕТ И ДЕСКТОП */
 @media (min-width: 768px) {
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+  }
+
+  body {
+    padding-top: 100px; /* Возвращаем отступ для фиксированной шапки */
+  }
+
   .site-nav__list {
-    flex-wrap: wrap;       /* Разрешаем перенос */
-    overflow-x: visible;   /* Убираем скролл */
+    flex-wrap: wrap;
+    overflow-x: visible;
     justify-content: center;
     gap: var(--space-md);
+    padding-bottom: 0;
   }
+
   .site-nav__link {
-    font-size: inherit;    /* Возвращаем обычный шрифт */
+    font-size: inherit;
+    padding: var(--space-sm) var(--space-md);
   }
 }
 
 /* =========================================
-   3. Сетка карточек товаров
+   3. Сетка карточек (ИСПРАВЛЕНО!)
    ========================================= */
-/* На мобильном 1 колонка */
+/* БАЗОВЫЕ СТИЛИ: 1 колонка + ЯВНЫЙ GRID */
 .products-grid {
+  display: grid !important; /* !important нужен, чтобы перебить style.css */
   grid-template-columns: 1fr;
+  gap: var(--space-md);
 }
 
-/* С планшета 2 колонки */
+.product-card {
+  min-width: 0; /* Защита от переполнения */
+}
+
+/* ПЛАНШЕТ: 2 колонки */
 @media (min-width: 768px) {
   .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
   }
 }
 
-/* На больших экранах 3 колонки (как было в style.css) */
+/* ДЕСКТОП: 3 колонки */
 @media (min-width: 1024px) {
   .products-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-
 /* =========================================
-   4. Каталог и боковой фильтр
+   4. Каталог и фильтр
    ========================================= */
-/* На мобильном фильтр сверху, товары снизу */
 .catalog-layout {
+  display: grid;
   grid-template-columns: 1fr;
   grid-template-areas: 
     "filters" 
     "products";
+  gap: var(--space-lg);
 }
 
-/* С планшета фильтр слева (260px), товары справа */
+.catalog-filters {
+  order: -1; /* Фильтр сверху на мобильных */
+}
+
 @media (min-width: 768px) {
   .catalog-layout {
     grid-template-columns: 260px 1fr;
     grid-template-areas: "filters products";
   }
+
+  .catalog-filters {
+    order: initial;
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
 }
 
-
 /* =========================================
-   5. Детальная страница товара (product.html)
+   5. Детальная страница товара
    ========================================= */
-/* На мобильном текст над картинкой */
 .product-detail {
+  display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-lg);
 }
 
-/* С планшета картинка справа */
 @media (min-width: 768px) {
   .product-detail {
     grid-template-columns: 1fr 320px;
@@ -147,99 +186,76 @@ body {
   }
 }
 
-
 /* =========================================
    6. Таблица характеристик
    ========================================= */
-/* Нам нужно обернуть таблицу в HTML, но пока сделаем ее скроллируемой */
 .table-wrapper {
+  width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   margin-bottom: var(--space-lg);
 }
 
 .product-table {
-  min-width: 600px; /* Чтобы таблица не сжималась слишком сильно */
-}
-/* =========================================
-   7. ФИКС ПЕРЕПОЛНЕНИЯ ЭКРАНА (Горизонтальный скролл)
-   ========================================= */
-
-/* Убеждаемся, что ничего не вылезает за края */
-html, body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-/* Центрируем шапку и делаем её внутренние отступы меньше на телефоне */
-.site-header__inner {
-  padding: var(--space-md) var(--space-sm);
-}
-
-/* Чтобы фильтры и карточки не были шире экрана */
-.catalog-layout, 
-.catalog-filters, 
-.catalog-products {
-  min-width: 0; /* Это магическое свойство позволяет Grid-элементам сжиматься */
-}
-
-/* Карточка товара не должна вылезать */
-.product-card {
   width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-/* Картинка внутри карточки */
-.product-card__image {
-  max-width: 100%;
-  height: auto;
-  object-fit: cover;
+  min-width: 600px;
+  border-collapse: collapse;
 }
 
 /* =========================================
-   8. КРАСИВАЯ ШАПКА НА ТЕЛЕФОНЕ
+   7. Форма заявки
    ========================================= */
-
-/* Сбрасываем жесткую высоту шапки, чтобы она не перекрывала контент */
-body {
-  padding-top: 130px; /* Чуть больше отступ, так как меню теперь в 2-3 строки */
+.order-form {
+  display: grid;
+  gap: var(--space-md);
 }
 
-/* Убираем фиксированное позиционирование на мобильных, 
-   чтобы оно не перекрывало фильтры и не ломало прокрутку */
-@media (max-width: 767px) {
-  .site-header {
-    position: static; /* Шапка будет скроллиться вместе с сайтом */
-  }
-  body {
-    padding-top: 0;
-  }
-  
-  /* Прячем лишние ссылки в меню, оставляем только главные, если нужно */
-  .site-nav__list {
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 0;
-  }
+.order-form__input,
+.order-form__select,
+.order-form__textarea {
+  width: 100%;
+  min-height: 44px; /* Удобно для пальца */
+  font-size: 16px; /* Чтобы iOS не зумил */
 }
 
-/* Возвращаем фиксацию шапки для планшетов и ПК */
 @media (min-width: 768px) {
-  .site-header {
-    position: fixed;
+  .order-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  body {
-    padding-top: 100px;
+
+  .order-form__field--checkbox,
+  .order-form__actions {
+    grid-column: 1 / -1; /* Чекбокс и кнопки на всю ширину */
   }
 }
-/* Кнопка Наверх на мобильном */
-@media (max-width: 767px) {
+
+/* =========================================
+   8. Кнопка «Наверх»
+   ========================================= */
+.scroll-top {
+  position: fixed;
+  bottom: var(--space-md);
+  right: var(--space-md);
+  z-index: 90;
+  width: 40px;
+  height: 40px;
+}
+
+@media (min-width: 768px) {
   .scroll-top {
-    bottom: var(--space-md);
-    right: var(--space-md);
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
+    bottom: var(--space-lg);
+    right: var(--space-lg);
+    width: 48px;
+    height: 48px;
   }
+}
+
+/* =========================================
+   9. Модальное окно
+   ========================================= */
+.order-dialog {
+  width: min(100% - 32px, 560px);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: var(--space-lg);
 }
