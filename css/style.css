@@ -2,20 +2,24 @@
    1. Переменные проекта
    =============================== */
 :root {
-  --color-bg: #ffffff;
-  --color-text: #222222;
-  --color-muted: #666666;
-  --color-primary: #0057b8;
-  --color-primary-dark: #003f86;
-  --color-border: #dddddd;
-  --color-surface: #f7f7f7;
-  --color-surface-accent: #eef5ff;
-  --color-danger: #b00020;
-  --color-success: #168a2f;
-  --color-success-bg: #eefaf0;
+  --color-bg: #0a192f; /* Резервный цвет фона */
+  --color-text: #e2e8f0; /* Мягкий белый для основного текста */
+  --color-muted: #94a3b8; /* Приглушенный текст */
+  --color-primary: #7c3aed; /* Фиолетовый акцент */
+  --color-primary-dark: #6d28d9;
+  --color-border: rgba(255, 255, 255, 0.1); /* Полупрозрачная граница */
+  --color-surface: rgba(255, 255, 255, 0.05); /* Стеклянный эффект */
+  --color-surface-accent: rgba(255, 255, 255, 0.1);
+  --color-danger: #ef4444;
+  --color-success: #10b981;
+  --color-success-bg: rgba(16, 185, 129, 0.1);
   --color-white: #ffffff;
   --color-button: #c180ff;
   --color-button-hover: #a855f7;
+  
+  /* Тёмная тема шапки/футера */
+  --color-footer-bg: #0f172a; 
+  --color-header-text: #e0e7ff; 
 
   --space-xs: 4px;
   --space-sm: 8px;
@@ -43,21 +47,19 @@ html {
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  line-height: 1.5;
-  color: var(--color-white);
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  color: var(--color-text);
   padding-top: 100px;
   
-  /* ВОТ ЗДЕСЬ МЕНЯЕМ БЕЛЫЙ ЦВЕТ НА ГРАДИЕНТ */
-  background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 100%);
-  
-  /* Фиксируем фон, чтобы он не скроллился */
-  background-attachment: fixed;
+  /* Резервный цвет на случай долгой загрузки картинки */
+  background-color: var(--color-bg); 
   
   position: relative;
   z-index: 0;
 }
 
+/* НОВЫЙ ГЕОМЕТРИЧЕСКИЙ ФОН */
 body::before {
   content: "";
   position: fixed;
@@ -66,19 +68,26 @@ body::before {
   width: 100vw;
   height: 100vh;
   
-  background-image: url('../images/math-bg.jpg');
-  background-size: 600px;
-  background-repeat: repeat;
+  /* Подключаем новый WebP фон */
+  background-image: url('../images/math-bg-geo.webp'); 
+  background-size: cover; /* Растягиваем на весь экран без повторений */
+  background-position: center;
+  background-repeat: no-repeat;
   
-  /* МАГИЯ: Инвертируем цвета (черный станет белым, а белый - черным) */
-  filter: invert(1);
-  
-  /* Делаем почти прозрачным, чтобы формулы были светло-серыми */
-  opacity: 0.3; 
+  /* Убираем старые фильтры инверсии */
+  filter: none; 
+  opacity: 1; 
   
   z-index: -1;
   pointer-events: none;
 }
+
+h1, h2, h3, .section__title {
+  color: var(--color-white);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); /* Более глубокая тень для нового фона */
+  letter-spacing: 0.5px;
+}
+
 /* ===============================
    3. Общие элементы интерфейса
    =============================== */
@@ -87,7 +96,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-primary-dark);
+  color: var(--color-button);
 }
 
 a:focus-visible {
@@ -98,38 +107,39 @@ a:focus-visible {
 /* ===============================
    4. Компоненты страницы
    =============================== */
-
 .hero {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
   padding: var(--space-xl) var(--space-lg);
   
-  /* Оставляем только градиент */
-  background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 100%);
+  /* Делаем фон Hero более плотным, чтобы скрыть паттерн под текстом */
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 27, 75, 0.95) 100%);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   
   border-radius: var(--radius-lg);
   color: var(--color-white);
   text-align: center;
 }
 
-
-/* 5. Чтобы текст и кнопка были ПОВЕРХ картинки, задаем им z-index */
 .hero > * {
   position: relative;
   z-index: 1;
 }
 
-/* Красим текст в белый */
 .hero__title {
   color: var(--color-white);
   margin-top: 0;
+  font-weight: 800; /* Делаем заголовок массивнее */
 }
 
 .hero__text {
-  color: rgba(255, 255, 255, 0.9);
+  color: #cbd5e1;
   margin-bottom: var(--space-lg);
-  font-size: 18px;
+  font-size: 1.1rem;
+  line-height: 1.6;
 }
+
 .section {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
@@ -137,64 +147,83 @@ a:focus-visible {
 
 .section__title {
   margin-top: 0;
-  color: var(--color-white); /* Добавляем белый цвет */
+  color: var(--color-white);
 }
 
 .section__text {
   margin-bottom: var(--space-md);
-  color: var(--color-white); /* Добавляем белый цвет */
+  color: var(--color-text);
 }
 
 .advantages-list {
-  color: var(--color-white); /* Делаем список преимуществ белым */
+  color: var(--color-text);
 }
+
 /* ===============================
    5. Шапка и навигация
    =============================== */
-
 .site-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 100;
-  background-color: var(--color-surface);
+  background-color: var(--color-footer-bg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px); /* Размывает геометрию под шапкой */
 }
 
 .site-header__inner {
   max-width: var(--container-width);
   margin: 0 auto;
-  padding: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  justify-content: space-between; 
+  align-items: center; 
+  gap: var(--space-lg);
 }
 
-.site-header__logo {
-  font-weight: 700;
-  color: var(--color-text);
-  text-decoration: none;
+.site-header__logo-img {
+  height: 60px;
+  width: auto;
+  display: block;
+  
+  /* МНОГОСЛОЙНОЕ СИЯНИЕ ДЛЯ ЛОГОТИПА */
+  filter: 
+    drop-shadow(0 0 2px rgba(255, 255, 255, 0.9))
+    drop-shadow(0 0 1px rgba(255, 255, 255, 0.9))
+    drop-shadow(0 0 8px rgba(124, 58, 237, 0.8))
+    drop-shadow(0 0 15px rgba(124, 58, 237, 0.5));
 }
 
 .site-nav__list {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-wrap: wrap; 
+  justify-content: flex-end; 
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-sm); 
   padding: 0;
-  margin: var(--space-md) 0 0;
+  margin: 0; 
   list-style: none;
 }
 
 .site-nav__link {
   display: inline-block;
   padding: var(--space-sm) var(--space-md);
-  color: var(--color-primary);
+  color: var(--color-header-text); 
   text-decoration: none;
   border-radius: var(--radius-sm);
+  font-size: 15px; 
 }
 
 .site-nav__link:hover {
   color: var(--color-white);
-  background-color: var(--color-primary);
+  background-color: rgba(255, 255, 255, 0.1); 
+}
+
+.site-nav__link--active {
+  color: var(--color-white);
+  background-color: var(--color-primary); 
 }
 
 .site-nav__link:focus-visible {
@@ -202,37 +231,35 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-.site-nav__link--active {
-  color: var(--color-white);
-  background-color: var(--color-primary);
-}
-
 /* ===============================
-   6. Карточка товара и сетка
+   6. Карточка товара (Белый фон)
    =============================== */
-
 .product-card {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
   padding: var(--space-md);
   
-  /* Делаем рамку полупрозрачной белой */
-  border: 1px solid rgba(255, 255, 255, 0.3); 
+  /* ЧИСТЫЙ БЕЛЫЙ ФОН */
+  background-color: #ffffff; 
+  
+  /* Тонкая рамка для четкости границ */
+  border: 1px solid rgba(255, 255, 255, 0.1); 
   border-radius: var(--radius-md);
   
-  /* Фон карточки: белый*/
-  background-color: rgba(255, 255, 255); 
+  /* Убираем размытие фона, так как теперь фон сплошной белый */
+  backdrop-filter: none; 
+  -webkit-backdrop-filter: none; 
   
-  /* Эффект матового стекла (размывает фон позади) */
-  backdrop-filter: blur(10px); 
-  -webkit-backdrop-filter: blur(10px); /* Для Safari */
-  
-  /* Текст внутри карточки*/
-  color: var(--color-white); 
+  /* Текст внутри карточки — тёмный для контраста с белым фоном */
+  color: var(--color-text); 
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); /* Тень при наведении */
   border-color: var(--color-primary);
 }
 
@@ -244,22 +271,25 @@ a:focus-visible {
   border-color: var(--color-danger);
 }
 
+/* Заголовки в карточке теперь темные */
 .product-card__title {
   margin: 0;
-  color: var(--color-primary-dark);
+  color: #111827; /* Почти черный */
+  font-weight: 700;
 }
 
+/* Описание серое, но читаемое на белом */
 .product-card__description {
   margin: 0;
-  color: var(--color-primary);
+  color: #4b5563; 
 }
 
+/* Цена фиолетовая для акцента */
 .product-card__price {
   margin: 0;
   font-weight: 700;
   color: var(--color-primary);
 }
-
 .products-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -269,8 +299,6 @@ a:focus-visible {
 /* ===============================
    7. Кнопки
    =============================== */
-
-/* Единый стиль для всех кнопок */
 .button {
   display: inline-block;
   padding: var(--space-sm) var(--space-md);
@@ -279,24 +307,23 @@ a:focus-visible {
   font: inherit;
   text-decoration: none;
   cursor: pointer;
-  
   background-color: var(--color-button);
-  /* ИСПРАВЛЕНИЕ: Делаем текст темным для контраста с фиолетовым фоном */
-  color: #222222; 
-  
-  transition: background-color 0.3s ease, color 0.3s ease;
+  color: #0f172a; /* Темный текст на светлой кнопке */
+  font-weight: 600;
+  transition: all 0.3s ease;
 }
 
 .button:hover {
   background-color: var(--color-button-hover);
-  /* При наведении фон темнеет, поэтому белый текст будет читаться отлично */
   color: var(--color-white); 
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
 }
 
 .button:focus-visible {
   outline: 2px solid var(--color-white);
   outline-offset: 3px;
 }
+
 .button:disabled,
 .button--disabled {
   opacity: 0.6;
@@ -306,20 +333,22 @@ a:focus-visible {
 /* ===============================
    8. Модальное окно и форма
    =============================== */
-
 .order-dialog {
   width: min(100% - 32px, 560px);
   padding: var(--space-lg);
-  border: none;
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: var(--radius-lg);
+  background-color: #0f172a; /* Темный фон модалки */
+  color: var(--color-text);
 }
 
 .order-dialog::backdrop {
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.7);
 }
 
 .order-dialog__title {
   margin-top: 0;
+  color: var(--color-white);
 }
 
 .order-form__field {
@@ -329,6 +358,7 @@ a:focus-visible {
 .order-form__label {
   display: block;
   margin-bottom: var(--space-xs);
+  color: var(--color-header-text);
 }
 
 .order-form__input,
@@ -336,9 +366,11 @@ a:focus-visible {
 .order-form__textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(255,255,255,0.2);
   border-radius: var(--radius-sm);
   font: inherit;
+  background-color: rgba(255,255,255,0.05);
+  color: var(--color-white);
 }
 
 .order-form__input:hover,
@@ -352,6 +384,7 @@ a:focus-visible {
 .order-form__textarea:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
+  background-color: rgba(255,255,255,0.1);
 }
 
 .order-form__hint {
@@ -389,39 +422,36 @@ a:focus-visible {
 /* ===============================
    9. Информационный блок
    =============================== */
-
 .aside-info {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
   padding: var(--space-md);
-  border-left: 4px solid var(--color-white); /* Белая полоска слева */
-  
-  /* Стеклянный эффект */
-  background-color: rgba(255, 255, 255, 0.1);
+  border-left: 4px solid var(--color-primary); 
+  background-color: var(--color-surface);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
 }
+
 .aside-info__title, .aside-info__text {
   color: var(--color-white);
 }
+
 /* ===============================
    10. Сообщение об успехе
    =============================== */
-
 .success-message {
   max-width: var(--container-width);
   margin: var(--space-lg) auto;
   padding: var(--space-md);
   border-left: 4px solid var(--color-success);
   background-color: var(--color-success-bg);
+  color: var(--color-success);
 }
 
 /* ===============================
    11. Хлебные крошки
    =============================== */
-
 .breadcrumbs {
   max-width: var(--container-width);
   margin: 0 auto var(--space-md);
@@ -430,7 +460,7 @@ a:focus-visible {
 }
 
 .breadcrumbs__link {
-  color: var(--color-primary);
+  color: var(--color-header-text);
 }
 
 .breadcrumbs__current::before {
@@ -441,22 +471,96 @@ a:focus-visible {
 /* ===============================
    12. Подвал сайта
    =============================== */
-
 .site-footer {
-  background-color: var(--color-surface);
-  padding: var(--space-lg);
+  background-color: var(--color-footer-bg);
+  color: #cccccc;
+  margin-top: auto; 
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-xl);
+  padding: var(--space-xl) 0;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.site-footer__logo {
+  font-size: 24px;
+  color: var(--color-white);
+  display: inline-block;
+  margin-bottom: var(--space-md);
+}
+
+.site-footer__desc {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+.site-footer__heading {
+  color: var(--color-white);
+  font-size: 16px;
+  margin: 0 0 var(--space-md);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.site-footer__nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.site-footer__nav a,
+.site-footer__contact-item a {
+  color: inherit; 
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.site-footer__nav a:hover,
+.site-footer__contact-item a:hover {
+  color: var(--color-white);
+}
+
+.site-footer__contact-item {
+  font-size: 14px;
+  margin-bottom: var(--space-md);
+  line-height: 1.5;
+}
+
+.site-footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1); 
+  padding: var(--space-md) 0;
+}
+
+.site-footer__bottom-inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
 }
 
 .site-footer__text {
-  max-width: var(--container-width);
-  margin: var(--space-xs) auto;
-  color: var(--color-muted);
+  font-size: 13px;
+  color: #888888;
+  margin: 0;
 }
 
 /* ===============================
    13. Каталог: сетка, фильтры
    =============================== */
-
 .catalog-layout {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
@@ -469,15 +573,16 @@ a:focus-visible {
 .catalog-filters {
   grid-area: filters;
   padding: var(--space-md);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: var(--radius-md);
   background-color: var(--color-surface);
-  color: var(--color-primary)
+  color: var(--color-header-text);
+  backdrop-filter: blur(10px);
 }
 
 .catalog-filters__title {
   margin-top: 0;
-  color: var(--color-primary)
+  color: var(--color-white);
 }
 
 .catalog-products {
@@ -496,18 +601,20 @@ a:focus-visible {
 .filters-form__group {
   margin: 0;
   padding: var(--space-md);
-  border: 1px solid var(--color-primary);
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: var(--radius-sm);
 }
 
 .filters-form__legend {
   font-weight: 700;
   padding: 0 var(--space-xs);
+  color: var(--color-white);
 }
 
 .filters-form__label {
   display: block;
   margin-bottom: var(--space-sm);
+  color: var(--color-header-text);
 }
 
 .filters-form__checkbox {
@@ -517,16 +624,17 @@ a:focus-visible {
 .filters-form__input {
   width: 100%;
   padding: 8px 10px;
-  border: 1px solid var(--color-primary);
+  border: 1px solid rgba(255,255,255,0.2);
   border-radius: var(--radius-sm);
   font: inherit;
   margin-bottom: var(--space-sm);
+  background: rgba(255,255,255,0.05);
+  color: var(--color-white);
 }
 
 /* ===============================
    14. Список контактов
    =============================== */
-
 .contacts-list {
   margin: var(--space-md) 0;
   padding-left: var(--space-lg);
@@ -539,7 +647,6 @@ a:focus-visible {
 /* ===============================
    15. Якоря и target
    =============================== */
-
 :target {
   outline: 2px dashed var(--color-primary);
   outline-offset: 4px;
@@ -552,24 +659,45 @@ a:focus-visible {
 /* ===============================
    16. Карточка книги, обложки, таблица
    =============================== */
-
 .product-detail {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
+  
+  /* Светлый фон для контраста с геометрическим паттерном */
+  background-color: #ffffff; 
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  
   display: grid;
   grid-template-columns: 1fr 320px;
   gap: var(--space-xl);
   align-items: start;
 }
 
+/* ВАЖНО: Принудительно делаем весь текст внутри светлой карточки тёмным */
 .product-detail__info {
   position: relative;
+  color: #1e293b; /* Тёмно-серый для основного текста */
+}
+
+.product-detail__title, 
+.product-detail h1, 
+.product-detail h2 {
+  color: #0f172a !important; /* Почти чёрный для заголовков */
+  text-shadow: none !important; /* Убираем тень, она нужна только на тёмном фоне */
+}
+
+.product-detail__description,
+.product-detail p {
+  color: #334155; /* Читаемый серый для описания */
 }
 
 .product-detail__price {
   font-size: 24px;
   font-weight: 700;
   margin: var(--space-md) 0;
+  color: var(--color-primary-dark); /* Тёмно-синий/фиолетовый для цены */
 }
 
 .product-detail__button {
@@ -581,7 +709,7 @@ a:focus-visible {
   justify-content: center;
 }
 
-/* Обложки книг (CSS-градиенты по разделам математики) */
+
 .book-cover {
   width: 100%;
   max-width: 280px;
@@ -592,7 +720,7 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .book-cover__author {
@@ -608,7 +736,6 @@ a:focus-visible {
   line-height: 1.3;
 }
 
-/* Градиенты по разделам математики */
 .book-cover--analysis    { background: linear-gradient(135deg, #1e3a8a, #7c3aed); }
 .book-cover--algebra     { background: linear-gradient(135deg, #7c2d12, #f59e0b); }
 .book-cover--discrete    { background: linear-gradient(135deg, #064e3b, #10b981); }
@@ -618,77 +745,67 @@ a:focus-visible {
 .book-cover--functional  { background: linear-gradient(135deg, #7f1d1d, #dc2626); }
 .book-cover--general     { background: linear-gradient(135deg, #0e7490, #06b6d4); }
 
-/* Таблица характеристик */
 .product-table {
   width: 100%;
   border-collapse: collapse;
   margin-top: var(--space-md);
+  background-color: #ffffff;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
 
 .product-table caption {
   text-align: left;
   font-weight: 700;
   margin-bottom: var(--space-sm);
-  color: var(--color-white);
+  color: var(--color-header-text);
+  font-size: 1.1rem;
 }
 
 .product-table th,
 .product-table td {
   padding: var(--space-sm) var(--space-md);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid #e2e8f0;
   text-align: left;
 }
 
 .product-table th {
-  background-color: var(--color-surface);
+  background-color: #f1f5f9;
   font-weight: 700;
+  color: #0f172a;
+}
+
+.product-table tr:last-child td {
+  border-bottom: none;
 }
 
 .product-table tr:hover {
-  background-color: var(--color-surface-accent);
+  background-color: #f8fafc;
 }
 
-/* Страница заказа */
 .order-page {
   max-width: 600px;
   margin: 0 auto var(--space-xl);
   padding: var(--space-lg);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: var(--radius-md);
-  background-color: var(--color-bg);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  backdrop-filter: blur(10px);
 }
 
 /* ===============================
    17. Логотип ВышRead
    =============================== */
-
 .site-header__logo-accent {
   color: var(--color-primary);
 }
 
 /* ===============================
-   18. Hero-текст
+   20. Кнопка «Наверх»
    =============================== */
-
-.hero__title {
-  margin-top: 0;
-}
-
-.hero__text {
-  margin-bottom: var(--space-md);
-}
-
-/* ===============================
-   19. Бейдж на карточке (position: absolute)
-   =============================== */
-
-.product-card {
-  position: relative;
-}
-/* ===============================
-   20. Кнопка «Наверх» (position: fixed)
-   =============================== */
-
 .scroll-top {
   position: fixed;
   bottom: var(--space-lg);
@@ -705,57 +822,138 @@ a:focus-visible {
   text-decoration: none;
   font-size: 22px;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0, 87, 184, 0.3);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .scroll-top:hover {
-  background: linear-gradient(135deg, var(--color-primary) 0%, #7c3aed 100%);
-  color: var(--color-white);
   transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.6);
 }
 
 .scroll-top:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-white);
   outline-offset: 3px;
 }
 
 /* ===============================
    21. Обложка книги — картинка
    =============================== */
-
 .book-cover-image {
   width: 100%;
   max-width: 280px;
   height: auto;
   border-radius: var(--radius-md);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   display: block;
 }
 
 /* ================================
    22. Картинки в карточках товаров
    ================================ */
-
 .product-card__image {
   width: 100%;
   max-width: 140px;
-  height: 200px; /* Задаем строгую высоту для всех картинок */
-  object-fit: contain; /* Картинка вписывается в рамки, не искажаясь */
+  height: 200px; 
+  object-fit: contain; 
   margin: 0 auto var(--space-md);
   transition: transform 0.3s ease;
 }
 
-/* Эффект при наведении на карточку: картинка чуть увеличивается */
 .product-card:hover .product-card__image {
   transform: scale(1.05);
 }
 
 /* ================================
-   24. Стили для страницы отзывов
+   24. Стили для страницы отзывов и фичей
    ================================ */
-
-/* Добавляем фиолетовую полоску слева для отзывов */
 .reviews-page .product-card {
-  border-left: 4px solid #7c3aed;
+  border-left: 4px solid var(--color-primary);
+}
+
+.quote-section {
+  display: flex;
+  justify-content: center;
+}
+
+.quote-card {
+  background-color: rgba(15, 23, 42, 0.9); /* Темная цитата */
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: 12px;
+  max-width: 800px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  border-left: 5px solid var(--color-primary); 
+  color: var(--color-text);
+}
+
+.quote-card__text {
+  font-family: 'Georgia', serif; 
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  font-style: italic;
+  color: var(--color-white);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.quote-card__author {
+  font-weight: 600;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.feature-card {
+  background: rgba(15, 23, 42, 0.85); /* Темные карточки преимуществ */
+  padding: 24px;
+  border-radius: 8px;
+  text-align: center;
+  transition: transform 0.2s;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-primary);
+}
+
+.feature-card__icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;          
+  height: 64px;
+  margin: 0 auto 16px;  
+  background-color: rgba(124, 58, 237, 0.2); 
+  border-radius: 50%;       
+  color: var(--color-button); 
+  transition: all 0.3s ease;
+}
+
+.feature-card__icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.feature-card:hover .feature-card__icon {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.feature-card__title {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: var(--color-white);
+}
+
+.feature-card__text {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  line-height: 1.5;
 }

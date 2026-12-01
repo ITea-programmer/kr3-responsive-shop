@@ -14,12 +14,18 @@
   box-sizing: border-box;
 }
 
-html, body {
+html, 
+body {
   max-width: 100vw;
   overflow-x: hidden;
 }
 
-img, video {
+body {
+  padding-top: 0; /* На мобильных шапка статична, отступ не нужен */
+}
+
+img, 
+video {
   max-width: 100%;
   height: auto;
   display: block;
@@ -35,7 +41,9 @@ img, video {
 .product-detail,
 .aside-info,
 .breadcrumbs,
-.site-footer__text {
+.site-footer__text,
+.site-footer__inner,
+.site-footer__bottom-inner {
   width: min(100% - 32px, var(--container-width, 1100px));
   margin-inline: auto;
 }
@@ -47,13 +55,8 @@ img, video {
 /* =========================================
    2. Навигация (Mobile First)
    ========================================= */
-/* БАЗОВЫЕ СТИЛИ ДЛЯ МОБИЛЬНЫХ (без @media) */
 .site-header {
-  position: static; /* На мобильных шапка НЕ фиксирована */
-}
-
-body {
-  padding-top: 0; /* Убираем отступ под фиксированную шапку */
+  position: static; /* На мобильных шапка в потоке */
 }
 
 .site-header__inner {
@@ -66,14 +69,14 @@ body {
   flex-wrap: nowrap;
   overflow-x: auto;
   justify-content: flex-start;
+  gap: var(--space-sm);
   padding-bottom: var(--space-xs);
   margin-top: var(--space-sm);
-  scrollbar-width: none;
-  gap: var(--space-sm);
+  scrollbar-width: none; /* Firefox */
 }
 
 .site-nav__list::-webkit-scrollbar {
-  display: none;
+  display: none; /* Chrome/Safari */
 }
 
 .site-nav__link {
@@ -83,7 +86,7 @@ body {
   padding: 8px 12px;
 }
 
-/* ПЛАНШЕТ И ДЕСКТОП */
+/* ПЛАНШЕТ И ДЕСКТОП (>= 768px) */
 @media (min-width: 768px) {
   .site-header {
     position: fixed;
@@ -94,7 +97,7 @@ body {
   }
 
   body {
-    padding-top: 100px; /* Возвращаем отступ для фиксированной шапки */
+    padding-top: 100px; /* Отступ под фиксированную шапку */
   }
 
   .site-nav__list {
@@ -103,6 +106,7 @@ body {
     justify-content: center;
     gap: var(--space-md);
     padding-bottom: 0;
+    margin-top: 0;
   }
 
   .site-nav__link {
@@ -112,20 +116,18 @@ body {
 }
 
 /* =========================================
-   3. Сетка карточек (ИСПРАВЛЕНО!)
+   3. Сетка карточек
    ========================================= */
-/* БАЗОВЫЕ СТИЛИ: 1 колонка + ЯВНЫЙ GRID */
 .products-grid {
-  display: grid !important; /* !important нужен, чтобы перебить style.css */
-  grid-template-columns: 1fr;
+  display: grid; /* Явное объявление, если в style.css его нет или оно другое */
+  grid-template-columns: 1fr; /* 1 колонка на мобильном */
   gap: var(--space-md);
 }
 
 .product-card {
-  min-width: 0; /* Защита от переполнения */
+  min-width: 0; /* Защита Grid от переполнения контентом */
 }
 
-/* ПЛАНШЕТ: 2 колонки */
 @media (min-width: 768px) {
   .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -133,7 +135,6 @@ body {
   }
 }
 
-/* ДЕСКТОП: 3 колонки */
 @media (min-width: 1024px) {
   .products-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -152,9 +153,7 @@ body {
   gap: var(--space-lg);
 }
 
-.catalog-filters {
-  order: -1; /* Фильтр сверху на мобильных */
-}
+/* На мобильном grid-template-areas сам поставит фильтры сверху */
 
 @media (min-width: 768px) {
   .catalog-layout {
@@ -163,9 +162,8 @@ body {
   }
 
   .catalog-filters {
-    order: initial;
     position: sticky;
-    top: 100px;
+    top: 100px; /* Отступ от фиксированной шапки */
     align-self: start;
   }
 }
@@ -198,7 +196,7 @@ body {
 
 .product-table {
   width: 100%;
-  min-width: 600px;
+  min-width: 600px; /* Чтобы таблица не сжималась сильнее */
   border-collapse: collapse;
 }
 
@@ -215,7 +213,7 @@ body {
 .order-form__textarea {
   width: 100%;
   min-height: 44px; /* Удобно для пальца */
-  font-size: 16px; /* Чтобы iOS не зумил */
+  font-size: 16px; /* Предотвращает зум на iOS */
 }
 
 @media (min-width: 768px) {
@@ -225,7 +223,7 @@ body {
 
   .order-form__field--checkbox,
   .order-form__actions {
-    grid-column: 1 / -1; /* Чекбокс и кнопки на всю ширину */
+    grid-column: 1 / -1; /* На всю ширину */
   }
 }
 
@@ -258,4 +256,47 @@ body {
   max-height: calc(100vh - 32px);
   overflow-y: auto;
   padding: var(--space-lg);
+}
+
+/* =========================================
+   10. Фокус и доступность
+   ========================================= */
+/* Общий стиль фокуса */
+.button:focus-visible,
+.filters-form .button:focus-visible,
+button[type="submit"]:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Белый фокус для темных кнопок */
+.button--primary:focus-visible,
+.scroll-top:focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* =========================================
+   11. Адаптация футера (только медиазапросы!)
+   ========================================= */
+   
+/* Базовые стили футера теперь в style.css. 
+   Здесь только изменения для мобильных. */
+
+@media (max-width: 767px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr; /* Одна колонка на мобильном */
+    padding: var(--space-xl) var(--space-md);
+    text-align: center; /* Центрируем текст */
+  }
+  
+  .site-footer__desc {
+    margin: 0 auto; /* Центрируем описание */
+  }
+
+  .site-footer__bottom-inner {
+    flex-direction: column; /* Колонка для копирайта */
+    gap: var(--space-sm);
+    text-align: center;
+    padding: 0 var(--space-md);
+  }
 }

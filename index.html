@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ВышRead — учебный интернет-магазин учебников по высшей математике.">
+  <meta name="description" content="ВышRead — интернет-магазин учебников по высшей математике.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ВышRead — учебники по высшей математике">
-  <meta property="og:description" content="Учебный frontend-проект интернет-магазина.">
+  <meta property="og:description" content="Frontend-проект интернет-магазина.">
   <meta property="og:image" content="https://ITea-programmer.github.io/kr1-html-css-shop/images/icon_shop.png">
 
   <title>ВышRead — учебники по высшей математике</title>
@@ -19,7 +19,7 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html" aria-label="На главную страницу ВышRead">
-        Выш<span class="site-header__logo-accent">Read</span>
+        <img src="images/vyshread-logo.png" alt="ВышRead" class="site-header__logo-img">
       </a>
 
       <nav class="site-nav" aria-label="Основная навигация">
@@ -64,17 +64,71 @@
       </p>
       <a class="button button--primary" href="#popular">Перейти к товарам</a>
     </section>
-
-    <section class="section" id="advantages">
-      <h2 class="section__title">Почему выбирают ВышRead</h2>
-      <ul class="advantages-list">
-        <li>Только проверенные учебники от классиков и современных авторов;</li>
-        <li>Подбор литературы по разделам высшей математики;</li>
-        <li>Доставка по России — курьером, почтой или самовывозом;</li>
-        <li>Скидки на комплекты учебников и повторные заказы.</li>
-      </ul>
+    <section class="section quote-section">
+      <div class="quote-card">
+        <blockquote class="quote-card__text">
+          «Математика — это язык, на котором написана книга природы.»
+        </blockquote>
+        <footer class="quote-card__author">— Галилео Галилей</footer>
+      </div>
     </section>
+<section class="section features-section">
+  <h2 class="section__title">Почему выбирают ВышRead</h2>
+  <div class="features-grid">
     
+    <article class="feature-card">
+  <div class="feature-card__icon">
+    <!-- Иконка "Книги" -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+    </svg>
+  </div>
+  <h3 class="feature-card__title">Классика и современность</h3>
+  <p class="feature-card__text">Учебники от Демидовича и Фихтенгольца до современных изданий.</p>
+</article>
+
+<article class="feature-card">
+  <div class="feature-card__icon">
+    <!-- Иконка "Поиск" -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+  </div>
+  <h3 class="feature-card__title">Удобный поиск</h3>
+  <p class="feature-card__text">Фильтрация по разделам высшей математики и цене.</p>
+</article>
+
+<article class="feature-card">
+  <div class="feature-card__icon">
+    <!-- Иконка "Доставка" -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1" y="3" width="15" height="13"></rect>
+      <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+      <circle cx="5.5" cy="18.5" r="2.5"></circle>
+      <circle cx="18.5" cy="18.5" r="2.5"></circle>
+    </svg>
+  </div>
+  <h3 class="feature-card__title">Доставка по РФ</h3>
+  <p class="feature-card__text">Курьером, почтой или самовывозом из пунктов выдачи.</p>
+</article>
+
+<article class="feature-card">
+  <div class="feature-card__icon">
+    <!-- Иконка "Студент/Шапка" -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+      <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+    </svg>
+  </div>
+  <h3 class="feature-card__title">Помощь студентам</h3>
+  <p class="feature-card__text">Подбор литературы под программу вашего вуза и консультации.</p>
+</article>
+
+  </div>
+</section>
+
     <section class="section" id="popular">
       <h2 class="section__title">Популярные учебники</h2>
 
@@ -122,21 +176,58 @@
         </article>
       </div>
     </section>
-    
-    <aside class="aside-info">
-      <h2 class="aside-info__title">Информация для студентов</h2>
-      <p class="aside-info__text">
-        В магазине ВышRead представлены учебники для студентов технических
-        специальностей: математический анализ, линейная алгебра, теория
-        вероятностей, дискретная математика, дифференциальные уравнения
-        и другие разделы высшей математики.
-      </p>
-    </aside>
   </main>
 
-  <footer class="site-footer" id="contacts">
-    <p class="site-footer__text">&copy; 2026 ВышRead. Все права защищены.</p>
-    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      
+      <!-- Колонка 1: Логотип и описание -->
+      <div class="site-footer__col">
+      <a class="site-header__logo" href="index.html" aria-label="На главную страницу ВышRead">
+        <img src="images/vyshread-logo.png" alt="ВышRead" class="site-header__logo-img">
+      </a>
+        <p class="site-footer__desc">
+          Интернет-магазин классических и современных учебников по высшей математике. Доставка по всей России.
+        </p>
+      </div>
+
+      <!-- Колонка 2: Навигация -->
+      <div class="site-footer__col">
+        <h3 class="site-footer__heading">Разделы</h3>
+        <ul class="site-footer__nav">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="reviews.html">Отзывы</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="order.html">Оформить заказ</a></li>
+        </ul>
+      </div>
+
+      <!-- Колонка 3: Контакты -->
+      <div class="site-footer__col">
+        <h3 class="site-footer__heading">Контакты</h3>
+        <p class="site-footer__contact-item">
+          <strong>Email:</strong><br>
+          <a href="mailto:info@vyshread.ru">info@vyshread.ru</a>
+        </p>
+        <p class="site-footer__contact-item">
+          <strong>Телефон:</strong><br>
+          <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+        </p>
+        <p class="site-footer__contact-item">
+          <strong>Адрес:</strong><br>
+          г. Москва, ул. Учебная, д. 1
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Нижняя панель с копирайтом -->
+    <div class="site-footer__bottom">
+      <div class="site-footer__bottom-inner">
+        <p class="site-footer__text">&copy; 2026 ВышRead. Все права защищены.</p>
+      </div>
+    </div>
   </footer>
 
   <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">

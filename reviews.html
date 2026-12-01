@@ -6,7 +6,7 @@
   <meta name="description" content="Отзывы студентов о магазине ВышRead.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ВышRead — учебники по высшей математике">
-  <meta property="og:description" content="Учебный frontend-проект интернет-магазина.">
+  <meta property="og:description" content="Frontend-проект интернет-магазина.">
   <meta property="og:image" content="https://ITea-programmer.github.io/kr1-html-css-shop/images/icon_shop.png">
   <title>Отзывы — ВышRead</title>
   <link rel="stylesheet" href="css/style.css">
@@ -18,7 +18,7 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html" aria-label="На главную страницу ВышRead">
-        Выш<span class="site-header__logo-accent">Read</span>
+        <img src="images/vyshread-logo.png" alt="ВышRead" class="site-header__logo-img">
       </a>
 
       <nav class="site-nav" aria-label="Основная навигация">
@@ -100,9 +100,56 @@
     </section>
   </main>
 
-  <footer class="site-footer" id="contacts">
-    <p class="site-footer__text">&copy; 2026 ВышRead. Все права защищены.</p>
-    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      
+      <!-- Колонка 1: Логотип и описание -->
+      <div class="site-footer__col">
+      <a class="site-header__logo" href="index.html" aria-label="На главную страницу ВышRead">
+        <img src="images/vyshread-logo.png" alt="ВышRead" class="site-header__logo-img">
+      </a>
+        <p class="site-footer__desc">
+          Интернет-магазин классических и современных учебников по высшей математике. Доставка по всей России.
+        </p>
+      </div>
+
+      <!-- Колонка 2: Навигация -->
+      <div class="site-footer__col">
+        <h3 class="site-footer__heading">Разделы</h3>
+        <ul class="site-footer__nav">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="reviews.html">Отзывы</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="order.html">Оформить заказ</a></li>
+        </ul>
+      </div>
+
+      <!-- Колонка 3: Контакты -->
+      <div class="site-footer__col">
+        <h3 class="site-footer__heading">Контакты</h3>
+        <p class="site-footer__contact-item">
+          <strong>Email:</strong><br>
+          <a href="mailto:info@vyshread.ru">info@vyshread.ru</a>
+        </p>
+        <p class="site-footer__contact-item">
+          <strong>Телефон:</strong><br>
+          <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+        </p>
+        <p class="site-footer__contact-item">
+          <strong>Адрес:</strong><br>
+          г. Москва, ул. Учебная, д. 1
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Нижняя панель с копирайтом -->
+    <div class="site-footer__bottom">
+      <div class="site-footer__bottom-inner">
+        <p class="site-footer__text">&copy; 2026 ВышRead. Все права защищены.</p>
+      </div>
+    </div>
   </footer>
 
 <a href="#" class="scroll-top" aria-label="Наверх">
