@@ -300,3 +300,117 @@ button[type="submit"]:focus-visible {
     padding: 0 var(--space-md);
   }
 }
+
+/* =========================================
+   ИСПРАВЛЕНИЕ БУРГЕР-МЕНЮ
+   ========================================= */
+
+/* Прячем чекбокс везде */
+.site-nav__toggle {
+  display: none;
+}
+
+/* На ПК бургер не нужен */
+.site-nav__burger {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 6px;
+  padding: 5px;
+  background: transparent;
+  border: none;
+}
+
+.site-nav__burger span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background-color: var(--color-white);
+  transition: all 0.3s ease;
+  border-radius: 3px;
+}
+
+/* --- МОБИЛЬНАЯ ВЕРСИЯ (до 767px) --- */
+@media (max-width: 767px) {
+  /* Шапка должна иметь свой фон и высокий z-index, 
+     чтобы меню выезжало из-под неё, но контент страницы был ниже */
+  .site-header {
+    position: relative !important;
+    background-color: var(--color-footer-bg) !important;
+    z-index: 1000 !important;
+  }
+
+  .site-header__inner {
+    display: flex !important;
+    justify-content: space-between !important; 
+    align-items: center !important;
+    position: relative !important;
+  }
+
+  /* Показываем бургер */
+  .site-nav__burger {
+    display: flex !important; 
+    margin-left: auto; 
+    z-index: 1002 !important; /* Бургер выше всего, включая открытое меню */
+  }
+
+  /* Выпадающее меню */
+  .site-nav__list {
+    display: none; /* Скрыто по умолчанию */
+    flex-direction: column !important;
+    position: absolute !important;
+    top: 100% !important; 
+    left: 0 !important;
+    width: 100% !important;
+    
+    background-color: var(--color-footer-bg) !important; 
+    border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+    padding: var(--space-md) 0 !important; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5) !important;
+    
+    /* Исправление перекрытия: z-index должен быть меньше бургера, но больше контента */
+    z-index: 999 !important; 
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+
+  /* Показываем меню при клике */
+  .site-nav__toggle:checked ~ .site-nav .site-nav__list {
+    display: flex !important;
+  }
+
+  /* Анимация крестика */
+  .site-nav__toggle:checked ~ .site-nav__burger span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg) !important;
+  }
+  .site-nav__toggle:checked ~ .site-nav__burger span:nth-child(2) {
+    opacity: 0 !important;
+  }
+  .site-nav__toggle:checked ~ .site-nav__burger span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg) !important;
+  }
+  
+  /* Пункты меню */
+  .site-nav__item {
+    width: 100% !important;
+  }
+
+  /* Ссылки */
+  .site-nav__link {
+    display: block !important;
+    text-align: left !important;
+    width: 100% !important;
+    padding: 14px var(--space-lg) !important;
+    font-size: 16px !important;
+    border-radius: 0 !important;
+    white-space: normal !important; 
+    color: var(--color-header-text) !important;
+  }
+
+  /* Активная ссылка */
+  .site-nav__link--active {
+    background-color: rgba(255, 255, 255, 0.1) !important; 
+    border-left: 4px solid var(--color-primary) !important;
+    padding-left: calc(var(--space-lg) - 4px) !important;
+  }
+}

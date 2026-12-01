@@ -17,10 +17,19 @@
 <body>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html" aria-label="На главную страницу ВышRead">
-        <img src="images/vyshread-logo.png" alt="ВышRead" class="site-header__logo-img">
-      </a>
+  <a class="site-header__logo" href="index.html" aria-label="На главную страницу ВышRead">
+    <img src="images/vyshread-logo.png" alt="ВышRead" class="site-header__logo-img">
+  </a>
 
+  <!-- Бургер-меню (скрытый чекбокс) -->
+  <input type="checkbox" id="nav-toggle" class="site-nav__toggle">
+  
+  <!-- Кнопка-бургер (три полоски) -->
+  <label for="nav-toggle" class="site-nav__burger" aria-label="Открыть меню">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item">
