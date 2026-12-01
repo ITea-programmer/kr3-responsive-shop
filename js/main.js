@@ -342,3 +342,57 @@ function initCatalogFilters() {
 
 // Запускаем инициализацию фильтров
 initCatalogFilters();
+
+
+
+// Проверка подключения
+console.log('Файл main.js подключён');
+console.table(product);
+
+// 1. Форматирование цены (строки + числа)
+function formatPrice(price) {
+  return `${price.toLocaleString('ru-RU')} руб.`;
+}
+
+// 2. Расчёт скидки (арифметика)
+function calculateDiscount(price, percent) {
+  return price * percent / 100;
+}
+
+// 3. Итоговая цена (арифметика + вызов другой функции)
+function calculateFinalPrice(price, percent) {
+  const discount = calculateDiscount(price, percent);
+  return price - discount;
+}
+
+// 4. Статус товара (логика + boolean)
+function getProductStatus(item) {
+  if (item.isAvailable && item.price > 0) {
+    return 'В наличии';
+  }
+  return 'Нет в наличии';
+}
+
+// 5. Краткое описание (шаблонные строки)
+function createProductSummary(item) {
+  const finalPrice = calculateFinalPrice(item.price, item.discountPercent);
+  const status = getProductStatus(item);
+  
+  return `${item.title}: ${formatPrice(finalPrice)}. Статус: ${status}.`;
+}
+
+// Вывод результатов в КОНСОЛЬ (требование методички)
+console.log('Цена со скидкой:', calculateFinalPrice(product.price, product.discountPercent));
+console.log(createProductSummary(product));
+
+// Вывод на СТРАНИЦУ через textContent (требование методички)
+const messageEl = document.querySelector('.js-message');
+const outputEl = document.querySelector('.product-output');
+
+if (messageEl) {
+  messageEl.textContent = 'JavaScript работает корректно!';
+}
+
+if (outputEl) {
+  outputEl.textContent = createProductSummary(product);
+}
