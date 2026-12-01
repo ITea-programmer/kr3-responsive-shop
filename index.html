@@ -18,14 +18,14 @@
 <body>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">
+      <a class="site-header__logo" href="index.html" aria-label="На главную страницу ВышRead">
         Выш<span class="site-header__logo-accent">Read</span>
       </a>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="index.html">
+            <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">
               Главная
             </a>
           </li>
@@ -74,7 +74,8 @@
         <li>Скидки на комплекты учебников и повторные заказы.</li>
       </ul>
     </section>
-            <section class="section" id="popular">
+    
+    <section class="section" id="popular">
       <h2 class="section__title">Популярные учебники</h2>
 
       <div class="products-grid">
@@ -87,8 +88,8 @@
           <p class="product-card__price">Цена: 1890 руб.</p>
           
           <div class="product-card__actions">
-            <a class="button product-card__button" href="product.html?id=demidovich">Подробнее</a>
-            <button class="button product-card__button button--primary" type="button" data-product="Сборник задач по математическому анализу">Заказать</button>
+            <a class="button product-card__button" href="product.html?id=demidovich" aria-label="Подробнее о книге Сборник задач по математическому анализу">Подробнее</a>
+            <button class="button product-card__button button--primary" type="button" data-product="Сборник задач по математическому анализу" aria-label="Заказать книгу Сборник задач по математическому анализу">Заказать</button>
           </div>
         </article>
 
@@ -101,8 +102,8 @@
           <p class="product-card__price">Цена: 2490 руб.</p>
           
           <div class="product-card__actions">
-            <a class="button product-card__button" href="product.html?id=fihtengolts">Подробнее</a>
-            <button class="button product-card__button button--primary" type="button" data-product="Курс дифференциального и интегрального исчисления">Заказать</button>
+            <a class="button product-card__button" href="product.html?id=fihtengolts" aria-label="Подробнее о книге Курс дифференциального и интегрального исчисления">Подробнее</a>
+            <button class="button product-card__button button--primary" type="button" data-product="Курс дифференциального и интегрального исчисления" aria-label="Заказать книгу Курс дифференциального и интегрального исчисления">Заказать</button>
           </div>
         </article>
 
@@ -115,12 +116,13 @@
           <p class="product-card__price">Цена: 1650 руб.</p>
           
           <div class="product-card__actions">
-            <a class="button product-card__button" href="product.html?id=smirnov">Подробнее</a>
-            <button class="button product-card__button button--primary" type="button" data-product="Курс высшей математики">Заказать</button>
+            <a class="button product-card__button" href="product.html?id=smirnov" aria-label="Подробнее о книге Курс высшей математики">Подробнее</a>
+            <button class="button product-card__button button--primary" type="button" data-product="Курс высшей математики" aria-label="Заказать книгу Курс высшей математики">Заказать</button>
           </div>
         </article>
       </div>
     </section>
+    
     <aside class="aside-info">
       <h2 class="aside-info__title">Информация для студентов</h2>
       <p class="aside-info__text">
@@ -246,7 +248,7 @@
   </dialog>
 
 <a href="#" class="scroll-top" aria-label="Наверх">
-  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path 
       d="M15 3C13 3 12 4 12 6V18C12 20 11 21 9 21" 
       stroke="currentColor" 
