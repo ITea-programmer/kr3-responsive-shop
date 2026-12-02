@@ -1106,3 +1106,20 @@ a:focus-visible {
 [data-theme="light"] .scroll-top {
   box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2) !important;
 }
+
+/* Плавная анимация смены темы для всех элементов */
+body, 
+.site-header, 
+.site-footer, 
+.hero, 
+.product-card, 
+.quote-card, 
+.feature-card, 
+.order-dialog,
+button, 
+a {
+  transition: background-color 0.5s ease, 
+              color 0.5s ease, 
+              border-color 0.5s ease, 
+              box-shadow 0.5s ease !important;
+}
