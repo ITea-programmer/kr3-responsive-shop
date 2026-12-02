@@ -340,9 +340,31 @@ function initCatalogFilters() {
   });
 }
 
+
 // Запускаем инициализацию фильтров
 initCatalogFilters();
 
+
+
+// Переключатель темы
+const themeToggle = document.getElementById('theme-toggle');
+const html = document.documentElement;
+
+// Проверяем сохранённую тему или системные настройки
+const savedTheme = localStorage.getItem('theme');
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+if (savedTheme === 'light' || (!savedTheme && !systemDark)) {
+  html.setAttribute('data-theme', 'light');
+}
+
+themeToggle?.addEventListener('click', () => {
+  const currentTheme = html.getAttribute('data-theme');
+  const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+  
+  html.setAttribute('data-theme', newTheme);
+  localStorage.setItem('theme', newTheme);
+});
 
 
 // Проверка подключения
@@ -396,3 +418,5 @@ if (messageEl) {
 if (outputEl) {
   outputEl.textContent = createProductSummary(product);
 }
+
+
