@@ -366,6 +366,20 @@ themeToggle?.addEventListener('click', () => {
   localStorage.setItem('theme', newTheme);
 });
 
+// Мастер обратной связи
+const feedbackBtn = document.getElementById('feedback-btn');
+if (feedbackBtn && orderDialog) {
+  feedbackBtn.addEventListener('click', () => {
+    // Открываем модалку и меняем заголовок
+    const title = document.getElementById('order-dialog-title');
+    if (title) title.textContent = 'Обратная связь';
+    
+    // Очищаем поле продукта, так как это общий отзыв
+    if (selectedProductInput) selectedProductInput.value = '';
+    
+    orderDialog.showModal();
+  });
+}
 
 // Проверка подключения
 console.log('Файл main.js подключён');

@@ -1123,3 +1123,38 @@ a {
               border-color 0.5s ease, 
               box-shadow 0.5s ease !important;
 }
+
+/* Мастер обратной связи */
+.feedback-master {
+  position: fixed;
+  bottom: 100px;
+  right: 32px; /* Чуть выше кнопки "Наверх", если она есть */
+  z-index: 90;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #6d28d9 100%);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feedback-master:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.6);
+}
+
+.feedback-master svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Адаптация под светлую тему */
+[data-theme="light"] .feedback-master {
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.2);
+}
